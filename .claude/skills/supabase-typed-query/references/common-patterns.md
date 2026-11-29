@@ -55,7 +55,7 @@ const updated = await PostEntity.updateItem({
 
 // Update multiple items matching condition (multi-result -> manyOrThrow)
 const archived = await PostEntity.updateItems({
-  where: { status: "draft", created_at: { lt: cutoffDate } },
+  where: { status: "draft", author_id: userId },
   data: { status: "archived" },
 }).manyOrThrow()
 ```

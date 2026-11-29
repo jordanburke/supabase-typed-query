@@ -369,8 +369,9 @@ const posts = await query(supabase, "posts", {
 - `getItem({ id, where?, is? })` - Get a single item by ID
 - `getItems({ where?, is?, wherein?, order? })` - Get filtered items
 - `addItems({ items })` - Add multiple items
-- `updateItem({ id, item, where?, is?, wherein? })` - Update a single item
-- `updateItems({ items, identity?, where?, is?, wherein? })` - Update multiple items
+- `updateItem({ where, data, is?, wherein? })` - Update a single item
+- `updateItems({ where, data, is?, wherein? })` - Update every matching item with the same `data` (an UPDATE, never an insert)
+- `upsertItems({ items, identity? })` - Insert or update each item, matched on `identity` (default `"id"`)
 
 ### Entity Configuration
 

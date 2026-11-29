@@ -10,6 +10,7 @@ import {
   deleteEntity,
   softDeleteEntities,
   softDeleteEntity,
+  updateEntities,
   updateEntity,
   upsertEntities,
 } from "@/query"
@@ -230,7 +231,7 @@ export function createUpdateItemMutation<
 }
 
 /**
- * Creates an updateItems mutation (Prisma-style: update all matching rows with same data)
+ * Creates an updateItems mutation (Prisma-style: one UPDATE sets the same data on every matching row)
  */
 export function createUpdateItemsMutation<
   T extends TableNames<DB, S>,
@@ -245,13 +246,11 @@ export function createUpdateItemsMutation<
   wherein: WhereinParams<TableRow<T, DB, S>>["wherein"],
   schema?: string,
 ): MutationMultiExecution<TableRow<T, DB, S>> {
-  // Use upsertEntities with single-item array - updates all matching rows with same data
   return MultiMutationQuery(
-    upsertEntities<T, DB>(
+    updateEntities<T, DB>(
       client,
       name,
-      [data] as ReadonlyArray<TableUpdate<T, DB>>,
-      undefined,
+      data as TableUpdate<T, DB>,
       where as WhereConditions<TableRow<T, DB>>,
       is as IsParams<TableRow<T, DB>>["is"],
       wherein as WhereinParams<TableRow<T, DB>>["wherein"],

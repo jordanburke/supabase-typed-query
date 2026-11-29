@@ -196,6 +196,51 @@ export const updateEntity = <T extends TableNames<DB>, DB extends DatabaseSchema
   }, toError)
 
 /**
+ * Updates every entity that matches the conditions with the same data.
+ * Runs an UPDATE, never an INSERT, so columns `entities` leaves out keep their values.
+ * @template T - The table name
+ * @template DB - The database schema type
+ * @param client - The Supabase client instance
+ * @param table - The table to update
+ * @param entities - The data to set on every matching row
+ * @param where - Conditions to filter by
+ * @param is - IS conditions to filter by
+ * @param wherein - WHERE IN conditions to filter by
+ * @param schema - Database schema to query (defaults to "public")
+ * @returns A Task resolving to the updated entities (empty when nothing matched)
+ */
+export const updateEntities = <T extends TableNames<DB>, DB extends DatabaseSchema = Database>(
+  client: SupabaseClientType<DB>,
+  table: T,
+  entities: TableUpdate<T, DB>,
+  where: EntityWhereConditions<TableRow<T, DB>>,
+  is?: IsConditionsLocal<TableRow<T, DB>>,
+  wherein?: Partial<Record<keyof TableRow<T, DB>, ReadonlyArray<unknown>>>,
+  schema?: string,
+): Task<Error, List<TableRow<T, DB>>> =>
+  IO.tryAsync<List<TableRow<T, DB>>, Error>(async () => {
+    const tableQuery = schema ? client.schema(schema).from(table) : client.from(table)
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const baseQuery = (tableQuery as any).update(entities as never).match(where)
+
+    const queryWithIn = wherein
+      ? List(Object.entries(wherein)).foldLeft(baseQuery)((query, [column, values]) =>
+          query.in(column, values as never),
+        )
+      : baseQuery
+
+    const queryWithIs = is
+      ? List(Object.entries(is)).foldLeft(queryWithIn)((query, [column, value]) =>
+          query.is(column as keyof TableRow<T, DB> & string, value as boolean | null),
+        )
+      : queryWithIn
+
+    const { data, error } = await queryWithIs.select()
+    if (error) throw toError(error)
+    return List(data as ReadonlyArray<TableRow<T, DB>>)
+  }, toError)
+
+/**
  * Upserts multiple entities in the specified table (insert or update on conflict).
  * Uses Supabase's upsert() under the hood with onConflict resolution.
  * @template T - The table name
