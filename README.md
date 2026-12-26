@@ -439,8 +439,8 @@ pnpm build            # Build for production
 pnpm build:dev:watch  # Build in watch mode for development
 
 # Code Quality
-pnpm format           # Format code with Prettier
-pnpm lint             # Fix ESLint issues
+pnpm format           # Format code with oxfmt
+pnpm lint             # Fix Oxlint issues
 pnpm typecheck        # Type check with TypeScript
 ```
 

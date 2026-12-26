@@ -82,14 +82,17 @@
   "devDependencies": {
     "@supabase/supabase-js": "^2.119.1",
     "@types/node": "~24.19.2",
+    "@typescript/native": "npm:typescript@7.1.2",
     "cross-env": "^10.1.0",
     "dotenv": "^18.0.10",
-    "eslint-config-functype": "^2.200.0",
     "functype": "^2.0.0",
-    "globals": "^17.14.0",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
+    "oxlint-tsgolint": "7.1.2000",
     "rimraf": "^6.1.4",
-    "ts-builds": "^5.0.0",
-    "tsdown": "^0.23.7"
+    "ts-builds": "^5.2.0",
+    "tsdown": "^0.23.7",
+    "typescript": "^6.0.3"
   },
   "engines": {
     "node": ">=22 <25"

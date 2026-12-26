@@ -26,7 +26,7 @@ The integration test infrastructure is **complete with Supabase CLI integration*
 
 ### Architecture Decision
 
-**Integration tests are excluded from TypeScript compilation and ESLint checks** (see `tsconfig.json` and `eslint.config.mjs`).
+**Integration tests are excluded from TypeScript compilation and lint** (see `tsconfig.json`; `pnpm lint` covers only `src/`).
 
 This is a pragmatic solution for the following reasons:
 

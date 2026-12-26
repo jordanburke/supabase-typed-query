@@ -7,9 +7,6 @@ scripts/
 # Build configuration
 *.config.*
 tsconfig*.json
-.eslintrc*
-.prettierrc*
-eslint.config.*
 
 # Development dependencies
 node_modules/
