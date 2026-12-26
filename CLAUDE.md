@@ -17,12 +17,12 @@ pnpm run ci                  # validate's checks without fixing, as CI runs them
 
 ```bash
 # Formatting
-pnpm format                  # Format code with Prettier
+pnpm format                  # Format code with oxfmt
 pnpm format:check            # Check formatting without writing
 
 # Linting
-pnpm lint                    # Fix ESLint issues
-pnpm lint:check              # Check ESLint issues without fixing
+pnpm lint                    # Fix Oxlint issues
+pnpm lint:check              # Check Oxlint issues without fixing
 
 # Type Checking
 pnpm typecheck               # Check TypeScript types
@@ -92,7 +92,7 @@ The library is organized around two main APIs:
 
 - **Strict TypeScript**: No `any` types allowed, explicit return types required
 - **Functional Programming**: Uses functype patterns (Option, Either, List)
-- **ESLint Rules**: Enforces functional programming with `eslint-plugin-functional`
+- **Lint Rules**: Oxlint enforces functional programming with `eslint-plugin-functype` (see `oxlint.config.ts`)
 - **Import Organization**: Auto-sorted imports with `simple-import-sort`
 - **No Let**: Functional style enforced (except in test files)
 

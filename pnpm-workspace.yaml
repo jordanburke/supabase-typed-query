@@ -1,9 +1,7 @@
-# Hoist dev-tool CLIs/plugins to the root so the flat ESLint config (and other
-# tooling) can resolve them. Moved from .npmrc — pnpm 11 reads this from
-# pnpm-workspace.yaml, not the old public-hoist-pattern[] .npmrc syntax.
+# Hoist dev-tool CLIs to the root so scripts and tooling can resolve them.
+# Moved from .npmrc — pnpm 11 reads this from pnpm-workspace.yaml, not the old
+# public-hoist-pattern[] .npmrc syntax.
 publicHoistPattern:
-  - "*eslint*"
-  - "*prettier*"
   - "*vitest*"
   - typescript
   - "*rimraf*"

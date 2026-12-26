@@ -1,5 +1,11 @@
 {
   "srcDir": "./src",
+  "lint": {
+    "tool": "oxlint"
+  },
+  "format": {
+    "tool": "oxfmt"
+  },
   "commands": {
     "compile": "tsc --noEmit",
     "build": "rimraf dist && cross-env NODE_ENV=production tsdown"
